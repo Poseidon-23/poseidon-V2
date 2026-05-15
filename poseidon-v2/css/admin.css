@@ -1,0 +1,324 @@
+/* ==================== ADMIN PAGE LAYOUT ==================== */
+
+#page-admin {
+  background: #f4f7fe;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.admin-page-wrap {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+/* ==================== GLASS CARD (reuse across admin pages) ==================== */
+#page-admin .glass-card {
+  border-radius: 18px;
+}
+
+/* ==================== HERO BANNER ==================== */
+#page-admin .admin-hero-banner {
+  margin-bottom: 18px;
+  border-radius: 20px;
+  padding: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 27, 62, 0.06),
+    rgba(245, 197, 24, 0.08)
+  );
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* ==================== TABS ==================== */
+.admin-tabs-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #e2e8f0;
+  background: transparent;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 850;
+  cursor: pointer;
+  color: var(--text-subtle);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.admin-tab:hover {
+  background: #ffffff;
+  border-color: rgba(13, 27, 62, 0.15);
+  transform: translateY(-1px);
+}
+
+.admin-tab.active {
+  border-color: var(--primary);
+  background: #ffffff;
+  color: var(--primary);
+}
+
+.admin-tab-icon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-tab-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-tab-label {
+  font-size: 0.95rem;
+}
+
+.admin-panel {
+  display: block;
+}
+
+/* ==================== ADMIN HERO BANNER (DASHBOARD) ==================== */
+.admin-hero-banner {
+  background: linear-gradient(135deg, var(--primary), #1a2f5e);
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 22px;
+  box-shadow: 0 12px 32px rgba(13, 27, 62, 0.15);
+}
+
+.admin-hero-banner::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(245, 197, 24, 0.15));
+}
+
+.admin-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 72%;
+}
+
+.admin-hero-content h2 {
+  font-size: 2rem;
+  font-weight: 950;
+  color: white;
+  margin-bottom: 10px;
+}
+
+.admin-hero-content p {
+  color: #cbd5e1;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* ==================== METRICS GRID ==================== */
+.admin-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.admin-metric-card {
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.admin-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-metric-value {
+  font-size: 1.7rem;
+  font-weight: 950;
+}
+
+.admin-metric-sublabel {
+  display: block;
+  color: #64748b;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+
+.admin-metric-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-metric-icon-wrap svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Metric icon background colours */
+.admin-metric-icon-wrap.mi-total { background: #eff6ff; }
+.admin-metric-icon-wrap.mi-super  { background: #fef3c7; }
+.admin-metric-icon-wrap.mi-soal   { background: #eff6ff; }
+.admin-metric-icon-wrap.mi-user   { background: #dcfce7; }
+
+/* ==================== USER TABLE ==================== */
+.admin-user-table-wrap {
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+#admin-user-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+#admin-user-table th {
+  padding: 10px 12px;
+  text-align: left;
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+#admin-user-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.92rem;
+  color: #0f172a !important;
+}
+
+/* Empty state cell – removes need for inline padding/style in JS */
+#admin-user-table td.td-empty {
+  padding: 14px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* Action buttons row */
+.admin-table-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ==================== SEARCH INPUT ==================== */
+#admin-user-search {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  min-width: 240px;
+}
+
+/* ==================== METRICS STATUS ==================== */
+.admin-metrics-status {
+  color: #64748b;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* ==================== ACTION BUTTONS ==================== */
+.admin-edit-role,
+.admin-delete-user {
+  border-radius: 12px !important;
+  transition: all 0.18s ease !important;
+}
+
+.admin-edit-role:hover,
+.admin-delete-user:hover {
+  transform: translateY(-1px);
+}
+
+.admin-delete-user:disabled,
+.admin-delete-user[disabled] {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.admin-user-status {
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ==================== PANEL SOAL NOTE ==================== */
+.admin-soal-note {
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* ==================== PANEL HEADER (shared) ==================== */
+.admin-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* ==================== HERO ACTIONS (back + logout) ==================== */
+.admin-hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 14px;
+  position: relative;
+  z-index: 11;
+}
+
+.admin-hero-banner::after {
+  pointer-events: none;
+}
+
+/* ==================== METRIC VALUE TEXT ==================== */
+.admin-metric-value {
+  color: #0f172a !important;
+}
+
+/* ==================== USERS CONTROLS ROW ==================== */
+.admin-users-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ==================== TABLE TH ==================== */
+.th-actions {
+  text-align: right !important;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .admin-hero-content {
+    max-width: 100%;
+  }
+}

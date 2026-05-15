@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Exam UI Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="page-exam" style="display:flex;">
+      <header class="exam-header glass-panel">
+        <div class="exam-header-left">
+          <div class="exam-brand"><h3>POSEIDON</h3></div>
+            <div class="exam-info">
+            <h4 id="exam-title-display">Ujian Bahasa Inggris</h4>
+            <div class="exam-identity" aria-label="Identitas peserta">
+              <div class="exam-identity-row">
+                <span class="exam-identity-label">Nama:</span>
+                <span id="exam-participant-name" class="exam-identity-value">Peserta Demo</span>
+              </div>
+              <div class="exam-identity-row">
+                <span class="exam-identity-label">Email:</span>
+                <span id="exam-participant-email" class="exam-identity-value">demo@example.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-header-right">
+          <span class="exam-badge free" id="exam-access-badge">FREE</span>
+          <button id="btn-exam-quit" class="btn-dash-outline btn-sm" type="button">Keluar</button>
+        </div>
+      </header>
+
+      <main class="exam-main-layout">
+        <div class="exam-content-area glass-card">
+          <div class="question-header">
+            <div class="question-header-left">
+              <h3 id="question-number-display">Soal No. 1</h3>
+              <div id="subtest-badge" class="badge badge-info" style="display:inline-block;">Subtes</div>
+            </div>
+
+            <div class="question-timer" id="exam-timer-display">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>00:12:34</span>
+            </div>
+          </div>
+
+          <div class="question-text" id="question-text-display">
+            Contoh soal dengan panjang teks untuk cek wrapping dan keterbacaan. Lorem ipsum dolor sit amet.
+          </div>
+
+          <div class="question-options" id="question-options-container">
+            <div class="option-item selected">
+              <div class="option-label">A</div>
+              <div class="option-text">Pilihan A (dipilih)</div>
+            </div>
+            <div class="option-item">
+              <div class="option-label">B</div>
+              <div class="option-text">Pilihan B (tidak dipilih)</div>
+            </div>
+            <div class="option-item">
+              <div class="option-label">C</div>
+              <div class="option-text">Pilihan C (tidak dipilih)</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="exam-nav-area glass-card" id="exam-nav-sidebar">
+          <div class="nav-area-header"><h4>Navigasi Soal</h4></div>
+          <div class="nav-grid" id="exam-nav-grid">
+            <div class="nav-box empty">1</div>
+            <div class="nav-box answered">2</div>
+            <div class="nav-box doubt">3</div>
+            <div class="nav-box active answered">4</div>
+            <div class="nav-box empty">5</div>
+          </div>
+
+          <div class="nav-legend mt-3">
+            <div class="legend-item"><div class="legend-box answered"></div> Dijawab</div>
+            <div class="legend-item"><div class="legend-box doubt"></div> Ragu-ragu</div>
+            <div class="legend-item"><div class="legend-box empty"></div> Kosong</div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="exam-footer glass-panel">
+        <button id="btn-exam-prev" class="btn-exam-control" type="button">← Sebelumnya</button>
+
+        <div class="exam-footer-center">
+          <label class="checkbox-ragu" id="label-exam-ragu">
+            <input type="checkbox" id="cb-exam-ragu" checked> Ragu-ragu
+          </label>
+        </div>
+
+        <div class="exam-footer-right">
+          <button id="btn-exam-next" class="btn-exam-control btn-exam-next" type="button">Selanjutnya →</button>
+          <button id="btn-exam-submit" class="btn-exam-submit" type="button">Kumpulkan Jawaban</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
